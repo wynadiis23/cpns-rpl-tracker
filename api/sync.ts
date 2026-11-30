@@ -1,4 +1,4 @@
-import { fetchAndBuildBknSnapshot } from "../src/lib/formasi";
+import { fetchAndBuildBknSnapshot } from "./_lib/formasi.js";
 
 async function handleSync(): Promise<Response> {
   try {
