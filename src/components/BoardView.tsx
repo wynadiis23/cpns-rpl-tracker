@@ -170,9 +170,35 @@ export function BoardView({
                           </span>
                           <span className="board-card-instansi-name">{item.instansi}</span>
                         </div>
-                        <span className="text-muted" style={{ color: "var(--text-muted)" }}>
+                        <span
+                          className="board-card-drag-grip"
+                          style={{ color: "var(--text-muted)" }}
+                        >
                           <Icon name="grip-vertical" size={13} />
                         </span>
+                        <div
+                          className="board-card-mobile-status"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="custom-select">
+                            <select
+                              aria-label={`Pindahkan status ${item.nama_jabatan}`}
+                              value={col.status}
+                              onChange={(e) =>
+                                onChangeStatus(item.id, e.target.value as TrackingStatus)
+                              }
+                            >
+                              {BOARD_STATUS_ORDER.map((st) => (
+                                <option key={st} value={st}>
+                                  {TRACKING_STATUS_META[st].shortLabel}
+                                </option>
+                              ))}
+                            </select>
+                            <span className="custom-select-caret">
+                              <Icon name="chevron-down" size={11} />
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </article>
                   );

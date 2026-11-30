@@ -15,6 +15,7 @@
 .drawer-panel {
   width: min(640px, 100vw);
   height: 100vh;
+  height: 100dvh;
   background: var(--bg-surface);
   border-left: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-drawer);

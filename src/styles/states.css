@@ -59,6 +59,12 @@ textarea:focus-visible,
   color: var(--text-primary);
 }
 
+.mobile-filter-toggle.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-fg);
+}
+
 /* Table, List, and Overview Row States */
 tbody tr:hover,
 .list-row:hover,

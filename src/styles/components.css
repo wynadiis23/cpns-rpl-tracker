@@ -334,6 +334,18 @@
   align-items: end;
 }
 
+.filter-search-row {
+  display: contents;
+}
+
+.mobile-filter-toggle {
+  display: none;
+}
+
+.filter-controls-group {
+  display: contents;
+}
+
 .field {
   display: flex;
   flex-direction: column;

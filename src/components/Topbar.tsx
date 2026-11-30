@@ -109,7 +109,12 @@ export function Topbar({
           disabled={syncing}
         >
           <Icon name="refresh-cw" size={14} className={syncing ? "is-spinning" : undefined} />
-          <span>{syncing ? "Menyinkronkan…" : "Sinkronkan BKN"}</span>
+          <span className="sync-label-full">
+            {syncing ? "Menyinkronkan…" : "Sinkronkan BKN"}
+          </span>
+          <span className="sync-label-short">
+            {syncing ? "Sinkron…" : "Sinkron"}
+          </span>
         </button>
       </div>
     </header>

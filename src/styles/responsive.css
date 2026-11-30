@@ -6,6 +6,10 @@
   display: none;
 }
 
+.sync-label-short {
+  display: none;
+}
+
 @media (max-width: 1180px) {
   .filter-toolbar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -33,13 +37,23 @@
 @media (max-width: 767px) {
   :root {
     --gutter: var(--sp-4);
+    --topbar-h: 48px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form input focus */
+  .input,
+  .custom-select select,
+  .cmd-input,
+  .notes-textarea {
+    font-size: 16px;
   }
 
   /* Collapse Sidebar into Slide-Over Mobile Drawer */
   .sidebar {
     transform: translateX(-100%);
-    width: var(--sidebar-w) !important;
+    width: min(280px, 84vw) !important;
     box-shadow: var(--shadow-lg);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .workspace-shell.is-mobile-nav-open .sidebar {
@@ -57,19 +71,44 @@
   .main-column,
   .workspace-shell.is-sidebar-collapsed .main-column {
     margin-left: 0;
-    padding-bottom: var(--mobile-bar-h);
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Compact Mobile Topbar with Zero Horizontal Overflow */
+  .topbar {
+    padding: 0 var(--gutter);
+    gap: var(--sp-2);
   }
 
   .mobile-menu-btn {
     display: inline-flex;
+    flex-shrink: 0;
   }
 
   .sidebar-collapse-btn {
     display: none;
   }
 
+  .breadcrumb-root,
+  .breadcrumb-sep {
+    display: none;
+  }
+
+  .breadcrumb-current {
+    font-size: var(--text-sm);
+    max-width: 145px;
+  }
+
   .topbar-center {
-    max-width: 180px;
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  .cmd-trigger {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .cmd-trigger-text,
@@ -77,50 +116,232 @@
     display: none;
   }
 
-  .filter-toolbar {
-    grid-template-columns: 1fr;
+  .topbar-right {
+    gap: var(--sp-1);
   }
 
+  .sync-label-full {
+    display: none;
+  }
+
+  .sync-label-short {
+    display: inline;
+  }
+
+  /* Tighter Page Header & View Summary Bar */
+  .page-header {
+    padding: var(--sp-4) var(--gutter) var(--sp-3);
+  }
+
+  .page-title {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .page-subtitle {
+    font-size: var(--text-xs);
+  }
+
+  /* Hide duplicate desktop tabs on mobile (Bottom Bar handles view switching) */
+  .view-tabs-bar {
+    padding: var(--sp-2) var(--gutter);
+    min-height: 36px;
+  }
+
+  .view-tabs {
+    display: none;
+  }
+
+  .view-tabs-summary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .main-viewport {
+    padding: var(--sp-3) var(--gutter) var(--sp-6);
+    gap: var(--sp-3);
+  }
+
+  /* Compact 2x2 KPI Grid on Mobile */
   .kpi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
   }
 
-  .board-grid {
-    grid-template-columns: 1fr;
+  .kpi-card {
+    padding: var(--sp-3);
   }
 
-  .board-col {
-    max-height: none;
-    min-height: 180px;
+  .kpi-value {
+    font-size: 1.25rem;
   }
 
-  .detail-grid-3,
-  .detail-grid-2,
-  .breakdown-grid {
-    grid-template-columns: 1fr;
+  /* Horizontal Swipe Strip for Instansi Chips */
+  .agency-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
   }
 
+  .agency-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .agency-chip {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 4px var(--sp-3);
+  }
+
+  /* Collapsible Filter Toolbar on Mobile */
+  .filter-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+  }
+
+  .filter-search-row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sp-2);
+  }
+
+  .filter-search-row .field {
+    flex: 1;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .filter-toolbar .input,
+  .filter-toolbar .custom-select select {
+    height: 36px;
+  }
+
+  .filter-controls-group {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .filter-toolbar.is-filters-open .filter-controls-group {
+    display: grid;
+  }
+
+  .filter-controls-group .btn-reset-filters {
+    grid-column: 1 / -1;
+    height: 36px;
+  }
+
+  /* Switch Table View to Mobile Cards */
+  .table-desktop-wrap {
+    display: none;
+  }
+
+  .mobile-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  /* List View adjustments */
   .list-row {
     grid-template-columns: 1fr auto;
+    padding: var(--sp-3);
+    gap: var(--sp-2);
   }
 
   .list-row-hide-sm {
     display: none;
   }
 
-  /* Mobile Bottom Navigation Bar (DESIGN.md Section 4) */
+  /* Horizontal Snap-Scroll Kanban Board + Touch Status Mover */
+  .board-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-2);
+  }
+
+  .board-col {
+    flex: 0 0 84vw;
+    scroll-snap-align: start;
+    max-height: 64dvh;
+    min-height: 260px;
+  }
+
+  .board-card-drag-grip {
+    display: none;
+  }
+
+  .board-card-mobile-status {
+    display: block;
+  }
+
+  .board-card-mobile-status .custom-select select {
+    height: 28px;
+    font-size: var(--text-xs);
+    padding: 0 24px 0 var(--sp-2);
+  }
+
+  /* Detail Grids & Overlays */
+  .detail-grid-3,
+  .detail-grid-2,
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-header {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .drawer-body {
+    padding: var(--sp-4);
+    padding-bottom: calc(var(--sp-8) + env(safe-area-inset-bottom, 0px));
+    gap: var(--sp-4);
+  }
+
+  .cmd-backdrop {
+    padding: var(--sp-3);
+    padding-top: 6vh;
+  }
+
+  .cmd-results {
+    max-height: 60dvh;
+  }
+
+  .cmd-footer {
+    display: none;
+  }
+
+  /* Mobile Bottom Navigation Bar with Safe Area */
   .mobile-bottom-nav {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    height: var(--mobile-bar-h);
+    height: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding: 4px var(--sp-1) calc(4px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
     z-index: 35;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    padding: 4px var(--sp-1);
+    gap: 2px;
   }
 
   .mobile-nav-item {
@@ -128,7 +349,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     border: none;
     background: transparent;
     color: var(--text-muted);
@@ -136,17 +357,28 @@
     font-weight: 500;
     cursor: pointer;
     border-radius: var(--radius-sm);
+    min-height: 44px;
   }
 
   .mobile-nav-item.is-active {
     color: var(--accent-fg);
     background: var(--accent-soft);
+    font-weight: 600;
   }
 
   .toast-stack {
-    bottom: calc(var(--mobile-bar-h) + var(--sp-3));
+    bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-3));
     right: var(--sp-3);
     left: var(--sp-3);
     max-width: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .filter-controls-group {
+    grid-template-columns: 1fr;
+  }
+  .kpi-value {
+    font-size: 1.125rem;
   }
 }

@@ -61,6 +61,7 @@ export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
   const [prefs, setPrefs] = useState<WorkspacePreferences>(() => loadPreferences());
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -336,14 +337,17 @@ export function App() {
     [items],
   );
 
+  const activeDropdownFiltersCount =
+    (jabatanFilter !== "ALL" ? 1 : 0) +
+    (jenisFormasiFilter !== "ALL" ? 1 : 0) +
+    (jurusanVariant !== "ALL" ? 1 : 0) +
+    (statusFilter !== "ALL" ? 1 : 0) +
+    (sortBy !== "peluang_desc" ? 1 : 0);
+
   const hasActiveFilter =
     search.trim() !== "" ||
     instansiFilter !== "ALL" ||
-    jabatanFilter !== "ALL" ||
-    jenisFormasiFilter !== "ALL" ||
-    jurusanVariant !== "ALL" ||
-    statusFilter !== "ALL" ||
-    sortBy !== "peluang_desc";
+    activeDropdownFiltersCount > 0;
 
   const shellClassNames = [
     "workspace-shell",
@@ -598,147 +602,169 @@ export function App() {
                 </section>
               )}
 
-              <section className="filter-toolbar" aria-label="Filter dan pencarian">
-                <div className="field">
-                  <label htmlFor="search-input">Cari Lokasi, Instansi, atau Jabatan</label>
-                  <div className="input-wrap">
-                    <span className="input-icon">
-                      <Icon name="search" size={14} />
-                    </span>
-                    <input
-                      id="search-input"
-                      className="input input-with-icon"
-                      type="search"
-                      placeholder="Contoh: Badan Gizi, Kelautan, Polda..."
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                    />
+              <section
+                className={`filter-toolbar ${mobileFiltersOpen ? "is-filters-open" : ""}`}
+                aria-label="Filter dan pencarian"
+              >
+                <div className="filter-search-row">
+                  <div className="field">
+                    <label htmlFor="search-input">Cari Lokasi, Instansi, atau Jabatan</label>
+                    <div className="input-wrap">
+                      <span className="input-icon">
+                        <Icon name="search" size={14} />
+                      </span>
+                      <input
+                        id="search-input"
+                        className="input input-with-icon"
+                        type="search"
+                        placeholder="Contoh: Badan Gizi, Kelautan, Polda..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                    </div>
                   </div>
+
+                  <button
+                    type="button"
+                    className={`btn btn-secondary mobile-filter-toggle ${
+                      mobileFiltersOpen || activeDropdownFiltersCount > 0 ? "is-active" : ""
+                    }`}
+                    onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                    aria-expanded={mobileFiltersOpen}
+                    aria-label="Tampilkan atau sembunyikan filter lanjutan"
+                  >
+                    <Icon name="sliders-horizontal" size={14} />
+                    <span>
+                      Filter{activeDropdownFiltersCount > 0 ? ` (${activeDropdownFiltersCount})` : ""}
+                    </span>
+                  </button>
                 </div>
 
-                <div className="field">
-                  <label htmlFor="variant-select">Varian D-IV</label>
-                  <div className="custom-select">
-                    <select
-                      id="variant-select"
-                      value={jurusanVariant}
-                      onChange={(e) =>
-                        setJurusanVariant(
-                          e.target.value as "ALL" | "DIV_RPL" | "DIV_TRPL",
-                        )
-                      }
-                    >
-                      <option value="ALL">Semua ({stats.total_formasi})</option>
-                      <option value="DIV_RPL">
-                        D-IV RPL ({stats.div_rpl_count})
-                      </option>
-                      <option value="DIV_TRPL">
-                        D-IV TRPL ({stats.div_trpl_count})
-                      </option>
-                    </select>
-                    <span className="custom-select-caret">
-                      <Icon name="chevron-down" size={13} />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="jabatan-select">Jabatan</label>
-                  <div className="custom-select">
-                    <select
-                      id="jabatan-select"
-                      value={jabatanFilter}
-                      onChange={(e) => setJabatanFilter(e.target.value)}
-                    >
-                      <option value="ALL">Semua ({stats.total_jabatan})</option>
-                      {stats.by_jabatan.map((row) => (
-                        <option key={row.nama_jabatan} value={row.nama_jabatan}>
-                          {row.nama_jabatan} ({row.kuota})
+                <div className="filter-controls-group">
+                  <div className="field">
+                    <label htmlFor="variant-select">Varian D-IV</label>
+                    <div className="custom-select">
+                      <select
+                        id="variant-select"
+                        value={jurusanVariant}
+                        onChange={(e) =>
+                          setJurusanVariant(
+                            e.target.value as "ALL" | "DIV_RPL" | "DIV_TRPL",
+                          )
+                        }
+                      >
+                        <option value="ALL">Semua ({stats.total_formasi})</option>
+                        <option value="DIV_RPL">
+                          D-IV RPL ({stats.div_rpl_count})
                         </option>
-                      ))}
-                    </select>
-                    <span className="custom-select-caret">
-                      <Icon name="chevron-down" size={13} />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="jenis-select">Jenis Formasi</label>
-                  <div className="custom-select">
-                    <select
-                      id="jenis-select"
-                      value={jenisFormasiFilter}
-                      onChange={(e) => setJenisFormasiFilter(e.target.value)}
-                    >
-                      <option value="ALL">Semua Jenis</option>
-                      {stats.by_jenis_formasi.map((row) => (
-                        <option key={row.jenis_formasi} value={row.jenis_formasi}>
-                          {row.jenis_formasi} ({row.kuota})
+                        <option value="DIV_TRPL">
+                          D-IV TRPL ({stats.div_trpl_count})
                         </option>
-                      ))}
-                    </select>
-                    <span className="custom-select-caret">
-                      <Icon name="chevron-down" size={13} />
-                    </span>
+                      </select>
+                      <span className="custom-select-caret">
+                        <Icon name="chevron-down" size={13} />
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="field">
-                  <label htmlFor="status-select">Status Pilihan</label>
-                  <div className="custom-select">
-                    <select
-                      id="status-select"
-                      value={statusFilter}
-                      onChange={(e) =>
-                        setStatusFilter(
-                          e.target.value as "ALL" | "SAVED" | TrackingStatus,
-                        )
-                      }
-                    >
-                      <option value="ALL">Semua Status</option>
-                      <option value="SAVED">Target &amp; Shortlist</option>
-                      <option value="target">Target Utama</option>
-                      <option value="shortlist">Dipertimbangkan</option>
-                      <option value="explore">Belum Ditinjau</option>
-                      <option value="skip">Dilewati</option>
-                    </select>
-                    <span className="custom-select-caret">
-                      <Icon name="chevron-down" size={13} />
-                    </span>
+                  <div className="field">
+                    <label htmlFor="jabatan-select">Jabatan</label>
+                    <div className="custom-select">
+                      <select
+                        id="jabatan-select"
+                        value={jabatanFilter}
+                        onChange={(e) => setJabatanFilter(e.target.value)}
+                      >
+                        <option value="ALL">Semua ({stats.total_jabatan})</option>
+                        {stats.by_jabatan.map((row) => (
+                          <option key={row.nama_jabatan} value={row.nama_jabatan}>
+                            {row.nama_jabatan} ({row.kuota})
+                          </option>
+                        ))}
+                      </select>
+                      <span className="custom-select-caret">
+                        <Icon name="chevron-down" size={13} />
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="field">
-                  <label htmlFor="sort-select">Urutkan</label>
-                  <div className="custom-select">
-                    <select
-                      id="sort-select"
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value as FormasiSort)}
-                    >
-                      <option value="peluang_desc">Peluang Tertinggi</option>
-                      <option value="jurusan_asc">Jurusan Paling Sedikit</option>
-                      <option value="kuota_desc">Kuota Terbanyak</option>
-                      <option value="gaji_desc">Penghasilan Tertinggi</option>
-                      <option value="instansi">Instansi (A–Z)</option>
-                      <option value="lokasi">Lokasi (A–Z)</option>
-                      <option value="peluang_asc">Peluang Terendah</option>
-                    </select>
-                    <span className="custom-select-caret">
-                      <Icon name="chevron-down" size={13} />
-                    </span>
+                  <div className="field">
+                    <label htmlFor="jenis-select">Jenis Formasi</label>
+                    <div className="custom-select">
+                      <select
+                        id="jenis-select"
+                        value={jenisFormasiFilter}
+                        onChange={(e) => setJenisFormasiFilter(e.target.value)}
+                      >
+                        <option value="ALL">Semua Jenis</option>
+                        {stats.by_jenis_formasi.map((row) => (
+                          <option key={row.jenis_formasi} value={row.jenis_formasi}>
+                            {row.jenis_formasi} ({row.kuota})
+                          </option>
+                        ))}
+                      </select>
+                      <span className="custom-select-caret">
+                        <Icon name="chevron-down" size={13} />
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={resetFilters}
-                  disabled={!hasActiveFilter}
-                >
-                  Reset
-                </button>
+                  <div className="field">
+                    <label htmlFor="status-select">Status Pilihan</label>
+                    <div className="custom-select">
+                      <select
+                        id="status-select"
+                        value={statusFilter}
+                        onChange={(e) =>
+                          setStatusFilter(
+                            e.target.value as "ALL" | "SAVED" | TrackingStatus,
+                          )
+                        }
+                      >
+                        <option value="ALL">Semua Status</option>
+                        <option value="SAVED">Target &amp; Shortlist</option>
+                        <option value="target">Target Utama</option>
+                        <option value="shortlist">Dipertimbangkan</option>
+                        <option value="explore">Belum Ditinjau</option>
+                        <option value="skip">Dilewati</option>
+                      </select>
+                      <span className="custom-select-caret">
+                        <Icon name="chevron-down" size={13} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="sort-select">Urutkan</label>
+                    <div className="custom-select">
+                      <select
+                        id="sort-select"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as FormasiSort)}
+                      >
+                        <option value="peluang_desc">Peluang Tertinggi</option>
+                        <option value="jurusan_asc">Jurusan Paling Sedikit</option>
+                        <option value="kuota_desc">Kuota Terbanyak</option>
+                        <option value="gaji_desc">Penghasilan Tertinggi</option>
+                        <option value="instansi">Instansi (A–Z)</option>
+                        <option value="lokasi">Lokasi (A–Z)</option>
+                        <option value="peluang_asc">Peluang Terendah</option>
+                      </select>
+                      <span className="custom-select-caret">
+                        <Icon name="chevron-down" size={13} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-reset-filters"
+                    onClick={resetFilters}
+                    disabled={!hasActiveFilter}
+                  >
+                    Reset
+                  </button>
+                </div>
               </section>
             </>
           )}
