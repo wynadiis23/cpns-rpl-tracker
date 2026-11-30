@@ -1,0 +1,152 @@
+/* ==========================================================================
+   09. RESPONSIVE BREAKPOINTS & MOBILE BOTTOM BAR
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .filter-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+  }
+  .list-row {
+    grid-template-columns: 1.5fr 1fr auto;
+  }
+  .list-row-hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: var(--sp-4);
+  }
+
+  /* Collapse Sidebar into Slide-Over Mobile Drawer */
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-w) !important;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .workspace-shell.is-mobile-nav-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .workspace-shell.is-mobile-nav-open .sidebar-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--bg-backdrop);
+    z-index: 25;
+  }
+
+  .main-column,
+  .workspace-shell.is-sidebar-collapsed .main-column {
+    margin-left: 0;
+    padding-bottom: var(--mobile-bar-h);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .topbar-center {
+    max-width: 180px;
+  }
+
+  .cmd-trigger-text,
+  .cmd-trigger .kbd {
+    display: none;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-col {
+    max-height: none;
+    min-height: 180px;
+  }
+
+  .detail-grid-3,
+  .detail-grid-2,
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .list-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .list-row-hide-sm {
+    display: none;
+  }
+
+  /* Mobile Bottom Navigation Bar (DESIGN.md Section 4) */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--mobile-bar-h);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    z-index: 35;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 4px var(--sp-1);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav-item.is-active {
+    color: var(--accent-fg);
+    background: var(--accent-soft);
+  }
+
+  .toast-stack {
+    bottom: calc(var(--mobile-bar-h) + var(--sp-3));
+    right: var(--sp-3);
+    left: var(--sp-3);
+    max-width: none;
+  }
+}

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   01. DESIGN TOKENS (Single Source of Truth)
+   Calm, structured Linear/Asana-inspired workspace tokens
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-app: #f7f8fa;
+  --bg-sidebar: #f2f3f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f5f8;
+  --bg-hover: #eceef2;
+  --bg-elevated: #ffffff;
+  --bg-backdrop: rgba(15, 23, 42, 0.36);
+
+  /* Borders */
+  --border-subtle: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Typography Ink */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-on-accent: #ffffff;
+
+  /* Brand Accent (Calm Indigo-Blue) */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-fg: #4338ca;
+  --accent-border: #c7d2fe;
+  --focus-ring: rgba(79, 70, 229, 0.22);
+
+  /* Semantic Status & Priority Tones */
+  --tone-neutral-bg: #f3f4f6;
+  --tone-neutral-fg: #4b5563;
+  --tone-neutral-border: #e5e7eb;
+
+  --tone-info-bg: #eff6ff;
+  --tone-info-fg: #1d4ed8;
+  --tone-info-border: #bfdbfe;
+
+  --tone-success-bg: #ecfdf5;
+  --tone-success-fg: #047857;
+  --tone-success-border: #a7f3d0;
+
+  --tone-warning-bg: #fffbeb;
+  --tone-warning-fg: #b45309;
+  --tone-warning-border: #fde68a;
+
+  --tone-danger-bg: #fef2f2;
+  --tone-danger-fg: #b91c1c;
+  --tone-danger-border: #fecaca;
+
+  /* Deterministic Avatar Palette (8 calm hues) */
+  --av-1-bg: #e0e7ff;
+  --av-1-fg: #3730a3;
+  --av-2-bg: #d1fae5;
+  --av-2-fg: #065f46;
+  --av-3-bg: #fef3c7;
+  --av-3-fg: #92400e;
+  --av-4-bg: #dbeafe;
+  --av-4-fg: #1e40af;
+  --av-5-bg: #fce7f3;
+  --av-5-fg: #9d174d;
+  --av-6-bg: #f3e8ff;
+  --av-6-fg: #6b21a8;
+  --av-7-bg: #ffedd5;
+  --av-7-fg: #9a3412;
+  --av-8-bg: #e2e8f0;
+  --av-8-fg: #334155;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xl: 1.375rem; /* 22px */
+  --text-lg: 0.9375rem; /* 15px */
+  --text-base: 0.875rem; /* 14px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-xs: 0.75rem; /* 12px */
+
+  /* Spacing Scale (4px base unit) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Shared Layout Gutter & Shell Dimensions */
+  --gutter: var(--sp-6);
+  --sidebar-w: 244px;
+  --sidebar-collapsed-w: 64px;
+  --topbar-h: 50px;
+  --mobile-bar-h: 58px;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation / Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 16px 40px rgba(17, 24, 39, 0.14);
+  --shadow-drawer: -8px 0 30px rgba(17, 24, 39, 0.12);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-thumb-hover: #9ca3af;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (Calm Charcoal) */
+  --bg-app: #111318;
+  --bg-sidebar: #161920;
+  --bg-surface: #1b1f27;
+  --bg-subtle: #222732;
+  --bg-hover: #282e3b;
+  --bg-elevated: #212631;
+  --bg-backdrop: rgba(0, 0, 0, 0.6);
+
+  /* Borders */
+  --border-subtle: #272c37;
+  --border-strong: #373e4d;
+
+  /* Typography Ink */
+  --text-primary: #f3f4f6;
+  --text-secondary: #b4bcc8;
+  --text-muted: #7c8596;
+  --text-on-accent: #ffffff;
+
+  /* Brand Accent */
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-fg: #a5b4fc;
+  --accent-border: rgba(99, 102, 241, 0.35);
+  --focus-ring: rgba(129, 140, 248, 0.28);
+
+  /* Semantic Status & Priority Tones */
+  --tone-neutral-bg: #242934;
+  --tone-neutral-fg: #cbd5e1;
+  --tone-neutral-border: #343b4a;
+
+  --tone-info-bg: rgba(59, 130, 246, 0.15);
+  --tone-info-fg: #93c5fd;
+  --tone-info-border: rgba(59, 130, 246, 0.32);
+
+  --tone-success-bg: rgba(16, 185, 129, 0.15);
+  --tone-success-fg: #6ee7b7;
+  --tone-success-border: rgba(16, 185, 129, 0.32);
+
+  --tone-warning-bg: rgba(245, 158, 11, 0.15);
+  --tone-warning-fg: #fcd34d;
+  --tone-warning-border: rgba(245, 158, 11, 0.32);
+
+  --tone-danger-bg: rgba(239, 68, 68, 0.15);
+  --tone-danger-fg: #fca5a5;
+  --tone-danger-border: rgba(239, 68, 68, 0.32);
+
+  /* Deterministic Avatar Palette */
+  --av-1-bg: rgba(99, 102, 241, 0.22);
+  --av-1-fg: #c7d2fe;
+  --av-2-bg: rgba(16, 185, 129, 0.22);
+  --av-2-fg: #a7f3d0;
+  --av-3-bg: rgba(245, 158, 11, 0.22);
+  --av-3-fg: #fde68a;
+  --av-4-bg: rgba(59, 130, 246, 0.22);
+  --av-4-fg: #bfdbfe;
+  --av-5-bg: rgba(236, 72, 153, 0.22);
+  --av-5-fg: #fbcfe8;
+  --av-6-bg: rgba(168, 85, 247, 0.22);
+  --av-6-fg: #e9d5ff;
+  --av-7-bg: rgba(249, 115, 22, 0.22);
+  --av-7-fg: #fed7aa;
+  --av-8-bg: rgba(148, 163, 184, 0.22);
+  --av-8-fg: #e2e8f0;
+
+  /* Elevation / Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.56);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.48);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #373e4d;
+  --scrollbar-thumb-hover: #4b5563;
+}

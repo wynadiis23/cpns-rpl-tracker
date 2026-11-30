@@ -1,0 +1,139 @@
+/* ==========================================================================
+   07. INTERACTIVE STATES (Hover, Focus-Visible, Active, Dragging, Empty)
+   ========================================================================== */
+
+/* Focus Visible Accessibility Ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.input:focus,
+.custom-select select:focus,
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Sidebar Nav States */
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  border-color: var(--accent-border);
+}
+
+.nav-item.is-active .nav-item-icon {
+  color: var(--accent-fg);
+}
+
+.nav-item.is-active .nav-item-count {
+  background: var(--bg-surface);
+  color: var(--accent-fg);
+}
+
+/* Topbar & Filter Chip Hover/Active */
+.cmd-trigger:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.view-tab:hover {
+  color: var(--text-primary);
+}
+
+.agency-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Table, List, and Overview Row States */
+tbody tr:hover,
+.list-row:hover,
+.top-list-row:hover,
+.instansi-progress-row:hover {
+  background: var(--bg-hover);
+}
+
+tbody tr.is-selected,
+.list-row.is-selected,
+.board-card.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.list-group-header:hover {
+  background: var(--bg-hover);
+}
+
+/* Command Palette Active Item */
+.cmd-item:hover,
+.cmd-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+}
+
+/* Board Card & Drag-and-Drop States */
+.board-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.board-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+.board-col.is-drop-target {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Empty States */
+.empty-state {
+  padding: var(--sp-8) var(--sp-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-secondary);
+}
+
+.empty-state-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--sp-1);
+}
+
+.empty-state h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  max-width: 440px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-2);
+}
