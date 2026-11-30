@@ -1,0 +1,26 @@
+{
+  "name": "cpns-rpl-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "bun run build:snapshot && vite build",
+    "build:snapshot": "bun src/scripts/generate-snapshot.ts --allow-cached",
+    "preview": "vite preview",
+    "sync": "bun src/scripts/generate-snapshot.ts",
+    "test": "bun test",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
+  }
+}
