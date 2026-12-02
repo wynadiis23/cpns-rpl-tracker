@@ -8,19 +8,39 @@ import type {
   PersyaratanItem,
 } from "./types.js";
 
-export const BKN_SPF_URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf";
+export const BKN_EVENT_URL = "https://api-rekrutmen.bkn.go.id/portal/api/event";
+export const BKN_SPF_BASE_URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf";
+export const DEFAULT_CASN_NASIONAL_EVENT_ID = "01a1f6d0-b9de-7098-8ffc-ea929f5ad285";
+export const BKN_SPF_URL = `${BKN_SPF_BASE_URL}/${DEFAULT_CASN_NASIONAL_EVENT_ID}`;
 
 export const BKN_HEADERS: Record<string, string> = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   Accept: "*/*",
   "Accept-Language": "en-US,en;q=0.9",
+  "Accept-Encoding": "gzip, deflate, br, zstd",
   Referer: "https://sscasn.bkn.go.id/",
   Origin: "https://sscasn.bkn.go.id",
+  Connection: "keep-alive",
   "Sec-Fetch-Dest": "empty",
   "Sec-Fetch-Mode": "cors",
   "Sec-Fetch-Site": "same-site",
+  Priority: "u=4",
+  Pragma: "no-cache",
+  "Cache-Control": "no-cache",
 };
+
+interface BknEventItem {
+  event_id: string;
+  nama_event: string;
+}
+
+interface BknEventApiResponse {
+  status: number;
+  error: boolean;
+  message: string;
+  data: BknEventItem[];
+}
 
 interface BknApiResponse {
   status: number;
@@ -186,25 +206,65 @@ export function hydrateSnapshot(snapshot: FormasiSnapshot): FormasiRecord[] {
   }));
 }
 
+/** Resolves active Seleksi CASN Nasional event IDs from the BKN event endpoint, falling back to default. */
+async function resolveCasnNasionalEventIds(): Promise<string[]> {
+  try {
+    const response = await fetch(BKN_EVENT_URL, {
+      method: "GET",
+      headers: BKN_HEADERS,
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      return [DEFAULT_CASN_NASIONAL_EVENT_ID];
+    }
+    const payload = (await response.json()) as BknEventApiResponse;
+    if (!payload || !Array.isArray(payload.data)) {
+      return [DEFAULT_CASN_NASIONAL_EVENT_ID];
+    }
+    const matchedIds = payload.data
+      .filter((ev) => (ev.nama_event ?? "").toLowerCase().includes("seleksi casn nasional"))
+      .map((ev) => ev.event_id)
+      .filter(Boolean);
+    return matchedIds.length > 0 ? matchedIds : [DEFAULT_CASN_NASIONAL_EVENT_ID];
+  } catch {
+    return [DEFAULT_CASN_NASIONAL_EVENT_ID];
+  }
+}
+
 /** Fetches the live BKN formation feed, filters to target records, and builds a compact snapshot. */
 export async function fetchAndBuildBknSnapshot(): Promise<FormasiSnapshot> {
   const syncedAt = new Date().toISOString();
-  const response = await fetch(BKN_SPF_URL, {
-    method: "GET",
-    headers: BKN_HEADERS,
-  });
+  const eventIds = await resolveCasnNasionalEventIds();
 
-  if (!response.ok) {
-    throw new Error(`BKN API HTTP ${response.status} ${response.statusText}`);
+  let totalFetched = 0;
+  const matched: BknFormasiRaw[] = [];
+
+  for (const eventId of eventIds) {
+    const url = `${BKN_SPF_BASE_URL}/${encodeURIComponent(eventId)}`;
+    const response = await fetch(url, {
+      method: "GET",
+      headers: BKN_HEADERS,
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`BKN API HTTP ${response.status} ${response.statusText}`);
+    }
+
+    const payload = (await response.json()) as BknApiResponse;
+    if (!payload || !Array.isArray(payload.data)) {
+      throw new Error("Format respons BKN API tidak valid (field data tidak ditemukan).");
+    }
+
+    totalFetched += payload.data.length;
+    for (const row of payload.data) {
+      if (isTargetFormasi(row)) {
+        matched.push(row);
+      }
+    }
   }
 
-  const payload = (await response.json()) as BknApiResponse;
-  if (!payload || !Array.isArray(payload.data)) {
-    throw new Error("Format respons BKN API tidak valid (field data tidak ditemukan).");
-  }
-
-  const matched = payload.data.filter(isTargetFormasi);
-  return buildCompactSnapshot(matched, payload.data.length, syncedAt);
+  return buildCompactSnapshot(matched, totalFetched, syncedAt);
 }
 
 /** Filters and sorts FormasiRecord list in memory. */
